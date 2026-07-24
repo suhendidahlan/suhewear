@@ -1,0 +1,415 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL") // uses connection pooling
+}
+
+// USERS
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified DateTime? @map("email_verified")
+  image         String    @default("/user.jpg")
+  keyImage      String    @default("/user.jpg")
+  isActive      Boolean   @default(false)
+  password      String?
+  role          String    @default("user")
+  accounts      Account[]
+  sessions      Session[]
+  diskon        Int       @default(0)
+  kredit        Int       @default(0)
+  poin          Int       @default(0)
+  telp          String?
+  alamat        String?
+
+  @@map("users")
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model tokenDisc {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  kategori  String
+  jumlah    Int
+  forProduct  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model itemsTokenDisc {
+  id        String   @id @default(cuid())
+  idToken   String
+  booked String @default("")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+// NEWS
+
+model artikel {
+  id        String   @id @default(cuid())
+  gambar    String
+  keyGambar String
+  tema      String
+  title     String
+  subTitle  String
+  isi       String
+  penulis   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// SHOPPING
+
+model kategoriProduk {
+  id        String   @id @default(cuid())
+  title     String
+  image     String
+  keyImage  String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model jenisProduk {
+  id        String   @id @default(cuid())
+  title     String
+  image     String
+  keyImage  String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model collabsProduk {
+  id        String   @id @default(cuid())
+  title     String
+  deskripsi String
+  image     String
+  keyImage  String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model subProduk {
+  id        String   @id @default(cuid())
+  title     String
+  image     String
+  keyImage  String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model tipeSize {
+  id        String   @id @default(cuid())
+  title     String
+  image     String
+  keyImage  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model size {
+  id         String   @id @default(cuid())
+  idTipeSize String
+  title      String
+  deskripsi  String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model produk {
+  id               String   @id @default(cuid())
+  idKategoriProduk String
+  idJenisProduk    String
+  idCollabsProduk  String
+  idSubProduk      String
+  idTipeSize       String
+  title            String
+  berat            Int
+  harga            Int
+  hargaDisc        Int      @default(0)
+  percentDisc      Int      @default(0)
+  discLabel        String   @default("no")
+  status           String   @default("on sale")
+  deskripsi        String   @db.Text
+  isPajak          Boolean
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model imgProduk {
+  id         String   @id @default(cuid())
+  idProduk   String
+  image      String @default("/produk.jpg")
+  keyImage   String @default("/produk.jpg")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model items {
+  id               String   @id @default(cuid())
+  idKategoriProduk String
+  idJenisProduk    String
+  idCollabsProduk  String
+  idSubProduk      String
+  idTipeSize       String
+  idSize           String
+  idProduk         String
+  isActive         Boolean  @default(true)
+  idCart           String   @default("")
+  idCheckout       String   @default("")
+  idTrans          String   @default("")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model itemTransaksi {
+  id          String   @id @default(cuid())
+  idUser      String
+  idTransaksi String
+  title       String   @default("")
+  size        String   @default("")
+  berat       Int      @default(0)
+  harga       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model transaksiProduk {
+  id            String   @id @default(cuid())
+  idUser        String
+  metodeBayar   String
+  nama          String   @default("")
+  email         String   @default("")
+  noTelp        String   @default("")
+  //produk
+  title         String   @default("")
+  harga         Int      @default(0)
+  size          String   @default("")
+  qty           Int      @default(0)
+  berat         Int      @default(0)
+  keterangan    String?
+  ongkir        Int      @default(0)
+  pajak         Int      @default(0)
+  disc          Int      @default(0)
+  total         Int      @default(0)
+  //shipping
+  kurir         String?
+  alamatKirim   String?
+  city          String?
+  hp            String?
+  resi          String?
+  updateKirim   String   @default("belum")
+  statusBayar   String   @default("pendahuluan")
+  pelunas       String   @default("")
+  gambarResi    String?
+  keyGambarResi String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+//KURIR
+model province {
+  id        String   @id @default(cuid())
+  title     String
+  kode      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model city {
+  id         String   @id @default(cuid())
+  idProvince String
+  title      String
+  kode       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model company {
+  id        String   @id @default(cuid())
+  title     String
+  logo      String
+  keyLogo   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model kurir {
+  id         String   @id @default(cuid())
+  idProvince String
+  idCity     String
+  idCompany  String
+  title      String
+  price      Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// ABOUT US
+
+// 1. ABOUT
+model aboutus {
+  id        String   @id @default(cuid())
+  kategori  String
+  title     String
+  subTitle  String
+  isi       String @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 2. BOARD OF COMMITTEE
+model boardCommittee {
+  id        String   @id @default(cuid())
+  foto      String
+  keyFoto   String
+  nama      String
+  kategori  String
+  jabatan   String
+  noTelp    String
+  email     String
+  ig        String
+  igLink    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// WEB COMPONENTS
+
+model gambar {
+  id        String   @id @default(cuid())
+  kategori  String
+  title     String
+  image     String
+  keyImage  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model youtube {
+  id        String   @id @default(cuid())
+  kategori  String
+  title     String
+  kode      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model gallery {
+  id        String   @id @default(cuid())
+  kategori  String
+  title     String
+  image     String
+  keyImage  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+//CUSTOM
+model categoryCus {
+  id        String   @id @default(cuid())
+  title     String
+  subTitle     String
+  image     String
+  keyImage  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model jenisCus {
+  id        String   @id @default(cuid())
+  idCategoryCus     String
+  title     String
+  subTitle     String
+  image     String
+  keyImage  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model classCus {
+  id        String   @id @default(cuid())
+  idCategoryCus     String
+  idJenisCus     String
+  title     String
+  subTitle     String
+  image     String
+  keyImage  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model subClassCus {
+  id        String   @id @default(cuid())
+  idCategoryCus     String
+  idJenisCus     String
+  idClassCus String
+  title     String
+  subTitle     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model listSubClassCus {
+  id        String   @id @default(cuid())
+  idCategoryCus     String
+  idJenisCus     String
+  idClassCus String
+  idSubClassCus String
+  title     String
+    image     String
+  keyImage  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
