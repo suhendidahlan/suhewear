@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import nextBase64 from "next-base64";
 import nodemailer from "nodemailer";
 import { sendMailNonCash } from "@/components/transaksi/product/sendMailNonCash";
+import { rupiah } from "@/components/pageComponent/intl/intl";
 
 export const GET = async (req: NextRequest) => {
   const searchParams = req.nextUrl.searchParams;
@@ -78,23 +79,55 @@ export const GET = async (req: NextRequest) => {
       },
     });
 
-    //SEND MAIL
+    // SEND MAIL
+    const subject = "SUHE Store & Apparel";
+    const text = "SUHE Store Order";
 
-    // const pesan: string =
-    //   "Silahkan klik link berikut ini, untuk mengakses tiket online anda:" +
-    //   process.env.SUHE_APPAREL_URL +
-    //   "/ticket/ticketing/" +
-    //   trans?.id;
+    var transporter = nodemailer.createTransport({
+      service: process.env.NODEMAILER_SERVICE,
+      secure: true,
+      auth: {
+        user: process.env.NODEMAILER_USER,
+        pass: process.env.NODEMAILER_PASSWORD,
+      },
+      from: process.env.NODEMAILER_USER,
+    });
 
-    // const subject = "SBC FUTSAL 2025 TICKET";
-    // const text = "SBC FUTSAL 2025 WITH SUPPORTIVE 4.0";
-    // const fileSendMail = {
-    //   pesan: pesan,
-    //   email: trans?.email || "",
-    //   subject: subject,
-    //   text: text,
-    // };
-    // await sendMailNonCash(fileSendMail);
+    await transporter.sendMail({
+      from: process.env.NODEMAILER_USER,
+      to: "suheweardotcom@gmail.com",
+      // envelope: {
+      //   from: "Daemon <apparel@suheapp.com>", // used as MAIL FROM: address for SMTP
+      //   to: email, // used as RCPT TO: address for SMTP
+      // },
+      subject: subject,
+      text: text,
+      html: `<!doctype html>
+                  <html lang="id">
+                    <head>
+                      <meta charset="UTF-8" />
+                      <meta name="robots" content="noindex" />
+                      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                      <title>Contoh Tag HTML Lengkap</title>
+                    </head>
+                    <body>
+                      <div style="font-family: Arial, sans-serif; padding: 20px">
+                          <h2>Order Masuk !</h2>
+                          <p>Detail Transactions:</p>
+                          <br />
+                          <br />
+                          <p>ID: ${trans?.id}</p>
+                          <p>Title: ${trans?.title}</p>
+                          <p>Total: ${rupiah.format(trans?.total || 0)}</p>
+                          <br />
+                          <br />
+                          <p>Nama: ${trans?.nama}</p>
+                          <p>Email: ${trans?.email}</p>
+                          <p>No Telp: ${trans?.noTelp}</p>
+                      </div>
+                    </body>
+                  </html>`,
+    });
 
     res = "success";
   } else {

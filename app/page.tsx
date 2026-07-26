@@ -43,15 +43,25 @@ export default function Home() {
   const [kategori, setKategori] = useState<kategoriProduk[]>([]);
   const [collabs, setCollabs] = useState<collabsProduk[]>([]);
   const [statement, setStatement] = useState<aboutus[]>([]);
+  const [myTelp, setMyTelp] = useState("");
 
   //whatsapp
 
   const handleClick = async () => {
-    const message = "Hello, nama saya Suhendi Dahlan";
+    const message =
+      "Hello, saya tertarik untuk melihat produk-produk yang tersedia di SUHE Store.";
     window.open(
-      `https://web.whatsapp.com/send/?phone=6285962384140&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`,
+      `https://wa.me/${myTelp}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
     );
   };
+  // const handleClick = async () => {
+  //   const message = "Hello, nama saya Suhendi Dahlan";
+  //   window.open(
+  //     `https://web.whatsapp.com/send/?phone=6285962384140&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`,
+  //   );
+  // };
 
   useEffect(() => {
     async function fetching(url: string) {
@@ -74,6 +84,7 @@ export default function Home() {
           setCollabs(data.collabs);
           setImgProduk(data.imgProduk);
           setStatement(data.homeStatement);
+          setMyTelp(data.myTelp);
         });
     }
     fetching(`/api/home`);

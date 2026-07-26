@@ -18,6 +18,7 @@ const RiwayatTrans = () => {
   const user = session?.user;
   const role = user ? user.role : "user";
   const [images, setImages] = useState<imgProduk[]>([]);
+  const [myTelp, setMyTelp] = useState("");
 
   useEffect(() => {
     const fetching = async (url: string) => {
@@ -29,6 +30,7 @@ const RiwayatTrans = () => {
           setSession(data.session);
           setTransaksi(data.transactions);
           setImages(data.images);
+          setMyTelp(data.myTelp);
         });
     };
     fetching(`/api/transaksi/nonUser?email=${email}`);
@@ -118,7 +120,7 @@ const RiwayatTrans = () => {
                 </div>
                 {list.statusBayar === "Menunggu Pembayaran" && (
                   <div className="my-2">
-                    <MenungguPembayaranProduk data={list} />
+                    <MenungguPembayaranProduk data={list} myTelp={myTelp} />
                   </div>
                 )}
                 {list.statusBayar === "Out of Order" && (

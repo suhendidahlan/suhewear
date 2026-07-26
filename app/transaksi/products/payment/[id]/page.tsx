@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import { auth } from "@/auth";
 import Script from "next/script";
 import Link from "next/link";
@@ -10,14 +11,30 @@ import MenungguPembayaranProduk from "@/components/transaksi/product/menungguPem
 import { getDataTransaksiProdukById } from "@/components/transaksi/product/data";
 import { getDataImgProduk } from "@/components/dashboard/product/data";
 import { HiArrowLongRight } from "react-icons/hi2";
+import { imgProduk, transaksiProduk } from "@prisma/client";
 
-const riwayatTrans = async ({ params }: { params: { id: string } }) => {
-  const session: any = await auth();
+const riwayatTrans = ({ params }: { params: { id: string } }) => {
+  const [session, setSession] = useState<any>();
+  const [list, setList] = useState<transaksiProduk>();
   const user = session?.user;
-  const list = await getDataTransaksiProdukById(params.id);
-  if (!list) return redirect("/");
   const role = user ? user.role : "user";
-  const images = await getDataImgProduk();
+  const [images, setImages] = useState<imgProduk[]>([]);
+  const [myTelp, setMyTelp] = useState("");
+  useEffect(() => {
+    const fetching = async (url: string) => {
+      await fetch(url)
+        .then((res) => {
+          return res.json();
+        })
+        .then((data) => {
+          setSession(data.session);
+          setList(data.list);
+          setImages(data.images);
+          setMyTelp(data.myTelp);
+        });
+    };
+    fetching(`/api/transaksi/id?search=${params.id}`);
+  }, []);
 
   return (
     <div className="h-full mb-8">
@@ -38,37 +55,37 @@ const riwayatTrans = async ({ params }: { params: { id: string } }) => {
                 <div className="p-2">
                   <div className="py-1">
                     <div className="text-sm font-bold">
-                      <Link href={`/transaksi/products/${list.id}`}>
-                        {list.title}
+                      <Link href={`/transaksi/products/${list?.id}`}>
+                        {list?.title}
                       </Link>
                     </div>
                   </div>
                   <div className="flex justify-between items-center text-sm border-slate-400 border-y-[1px] my-1">
-                    <div className="">QTY : {list.qty} pcs</div>
+                    <div className="">QTY : {list?.qty} pcs</div>
                     <div className="m-1 font-bold text-slate-600">
-                      {rupiah.format(list.total)}
+                      {rupiah.format(list?.total || 0)}
                     </div>
                   </div>
                 </div>
                 <div className="mx-2 my-1">
                   <div className="flex items-center my-1">
                     <p className="text-xs text-slate-600">ID Transaksi :</p>
-                    <p className="text-sm mx-2">{list.id}</p>
+                    <p className="text-sm mx-2">{list?.id}</p>
                   </div>
                   <div className="text-xs flex items-center my-1">
                     <p className="text-slate-600">Status :</p>
                     <div className="px-6 font-bold">
-                      {list.statusBayar === "Menunggu Pembayaran" && (
+                      {list?.statusBayar === "Menunggu Pembayaran" && (
                         <div className="bg-green-200 px-6">
                           {list.statusBayar}
                         </div>
                       )}
-                      {list.statusBayar === "Lunas" && (
+                      {list?.statusBayar === "Lunas" && (
                         <div className="bg-blue-200 px-6">
                           {list.statusBayar}
                         </div>
                       )}
-                      {list.statusBayar === "Refund" && (
+                      {list?.statusBayar === "Refund" && (
                         <div className="bg-red-600 px-6 text-white">
                           {list.statusBayar}
                         </div>
@@ -80,16 +97,17 @@ const riwayatTrans = async ({ params }: { params: { id: string } }) => {
                   <div className="">
                     <div className="px-2">
                       <div className="text-xs text-slate-600 italic">
-                        Metode : {list.metodeBayar}
+                        Metode : {list?.metodeBayar}
                       </div>
                       <div className="text-xs text-slate-600 italic">
-                        Tanggal : {tanggal.format(new Date(list.createdAt))}
+                        Tanggal :{" "}
+                        {tanggal.format(new Date(list?.createdAt || ""))}
                       </div>
                     </div>
                   </div>
                   <div className="">
                     <Link
-                      href={`/transaksi/products/${list.id}`}
+                      href={`/transaksi/products/${list?.id}`}
                       className="font-bold flex items-center text-[12px] italic self-start p-4 active:bg-blue-200"
                     >
                       Lihat Detail
@@ -98,12 +116,12 @@ const riwayatTrans = async ({ params }: { params: { id: string } }) => {
                   </div>
                 </div>
               </div>
-              {list.statusBayar === "Menunggu Pembayaran" && (
+              {list?.statusBayar === "Menunggu Pembayaran" && (
                 <div className="my-2">
-                  <MenungguPembayaranProduk data={list} />
+                  <MenungguPembayaranProduk data={list} myTelp={myTelp} />
                 </div>
               )}
-              {list.statusBayar === "Lunas" && (
+              {list?.statusBayar === "Lunas" && (
                 <div className="">
                   <div className="text-center bg-stone-100 p-2 rounded-xl mx-[10%]">
                     <p className="font-bold text-green-500 text-md">
@@ -122,12 +140,12 @@ const riwayatTrans = async ({ params }: { params: { id: string } }) => {
                   </div>
                 </div>
               )}
-              {list.statusBayar === "Out of Order" && (
+              {list?.statusBayar === "Out of Order" && (
                 <div className="text-red-500 text-center italic">
                   Your Payment expired
                 </div>
               )}
-              {list.statusBayar === "Gagal" && (
+              {list?.statusBayar === "Gagal" && (
                 <div className="text-red-500 text-center italic">
                   Transaksi Anda Gagal
                 </div>

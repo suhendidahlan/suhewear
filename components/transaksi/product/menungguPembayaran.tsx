@@ -8,9 +8,10 @@ import { useRouter } from "next/navigation";
 
 interface Props {
   data: transaksiProduk;
+  myTelp: string;
 }
 
-const MenungguPembayaranProduk = ({ data }: Props) => {
+const MenungguPembayaranProduk = ({ data, myTelp }: Props) => {
   const [partyTime, setPartyTime] = useState(false);
   const [days, setDays] = useState(0);
   const [hours, setHours] = useState(0);
@@ -117,7 +118,7 @@ const MenungguPembayaranProduk = ({ data }: Props) => {
           <div className="my-2">
             {data.metodeBayar === "cash" ? (
               <div className="">
-                <CashPaymentButton transaksi={data} />
+                <CashPaymentButton transaksi={data} myTelp={myTelp} />
               </div>
             ) : (
               <NonCashPaymentButton transaksi={data} />

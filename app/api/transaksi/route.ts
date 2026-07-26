@@ -94,5 +94,7 @@ export async function GET() {
     res = true;
   }
 
-  return NextResponse.json({ session, transactions, images, res });
+  const myTelp = `${process.env.WA_NUMBER}`;
+
+  return NextResponse.json({ session, transactions, images, res, myTelp });
 }

@@ -83,6 +83,7 @@ export async function GET(req: NextRequest) {
     transactions = {};
   }
   const images = await prisma.imgProduk.findMany();
+  const myTelp = `${process.env.WA_NUMBER}`;
 
-  return NextResponse.json({ session, transactions, images });
+  return NextResponse.json({ session, transactions, images, myTelp });
 }

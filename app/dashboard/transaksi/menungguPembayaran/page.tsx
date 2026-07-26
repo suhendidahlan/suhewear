@@ -24,6 +24,7 @@ import {
 } from "@/components/transaksi/product/button";
 import { TfiClose } from "react-icons/tfi";
 import QRCodeImage from "@/components/pageComponent/qrcode/qrCodeImage";
+import { BsCopy } from "react-icons/bs";
 
 const DELAY = 2000;
 
@@ -204,6 +205,29 @@ const Dashboard = ({ searchParams }: HomeProps) => {
       setLoading(false);
     }
   }, [res]);
+
+  const [copy, setCopy] = useState("");
+  const [alertCop, setAlertCop] = useState(false);
+  const copyText = () => {
+    navigator.clipboard.writeText(copy).then(() => {
+      setAlertCop(true);
+    });
+    setCopy("");
+  };
+  const killAlert = () => {
+    setAlertCop(false);
+  };
+  const debounceKill = debounce(killAlert, 3000);
+  useEffect(() => {
+    if (copy !== "") {
+      copyText();
+    }
+  }, [copy]);
+  useEffect(() => {
+    if (alertCop == true) {
+      debounceKill();
+    }
+  }, [alertCop]);
 
   return (
     <div className="">
@@ -458,6 +482,12 @@ const Dashboard = ({ searchParams }: HomeProps) => {
                 </div>
                 <div className="flex justify-center">
                   <QRCodeImage data={myTrans?.id || "-"} width={130} />
+                </div>
+                <div className="flex justify-between items-center my-5">
+                  <div className="">{myTrans?.id}</div>
+                  <div className="" onClick={() => setCopy(myTrans?.id || "")}>
+                    <BsCopy size={20} />
+                  </div>
                 </div>
                 <div className="text-center my-4 text-sm">
                   <p className="text-slate-500">No. Resi :</p>

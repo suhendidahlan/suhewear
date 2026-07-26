@@ -57,10 +57,10 @@ const EditPassSchema = z.object({
 
 export const signUpCredentials = async (
   prevState: unknown,
-  formData: FormData
+  formData: FormData,
 ) => {
   const validatedFields = RegisterSchema.safeParse(
-    Object.fromEntries(formData.entries())
+    Object.fromEntries(formData.entries()),
   );
 
   if (!validatedFields.success) {
@@ -121,7 +121,7 @@ export const signUpCredentials = async (
 
 export const forgetPass1 = async (prevState: unknown, formData: FormData) => {
   const validatedFields = ForgetPassSchema.safeParse(
-    Object.fromEntries(formData.entries())
+    Object.fromEntries(formData.entries()),
   );
 
   if (!validatedFields.success) {
@@ -155,8 +155,8 @@ export const forgetPass1 = async (prevState: unknown, formData: FormData) => {
       //   from: "Daemon <apparel@suheapp.com>", // used as MAIL FROM: address for SMTP
       //   to: email, // used as RCPT TO: address for SMTP
       // },
-      subject: "SUHE Futsal League Verification Account",
-      text: "SUHE Futsal League",
+      subject: "SUHE Store & Apparel",
+      text: "SUHE Sportivewear",
       html: pesan,
     });
   } catch (error) {
@@ -171,10 +171,10 @@ export const forgetPass1 = async (prevState: unknown, formData: FormData) => {
 export const updateDataPass = async (
   id: string,
   prevState: unknown,
-  formData: FormData
+  formData: FormData,
 ) => {
   const validatedFields = EditPassSchema.safeParse(
-    Object.fromEntries(formData.entries())
+    Object.fromEntries(formData.entries()),
   );
 
   if (!validatedFields.success) {
@@ -208,10 +208,10 @@ export const updateDataPass = async (
 
 export const signInCredentials = async (
   prevState: unknown,
-  formData: FormData
+  formData: FormData,
 ) => {
   const validatedFields = SignInSchema.safeParse(
-    Object.fromEntries(formData.entries())
+    Object.fromEntries(formData.entries()),
   );
 
   if (!validatedFields.success) {
@@ -240,10 +240,10 @@ export const signInCredentials = async (
 
 export const signUpCredentialsNoVerif = async (
   prevState: unknown,
-  formData: FormData
+  formData: FormData,
 ) => {
   const validatedFields = RegisterSchema.safeParse(
-    Object.fromEntries(formData.entries())
+    Object.fromEntries(formData.entries()),
   );
 
   if (!validatedFields.success) {

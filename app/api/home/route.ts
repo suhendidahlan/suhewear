@@ -70,6 +70,8 @@ export async function GET(req: NextRequest) {
     where: { kategori: "order", title: "statement" },
   });
 
+  const myTelp = `${process.env.WA_NUMBER}`;
+
   return NextResponse.json({
     session,
     poster,
@@ -85,5 +87,6 @@ export async function GET(req: NextRequest) {
     newArivals,
     discProducts,
     homeStatement,
+    myTelp,
   });
 }

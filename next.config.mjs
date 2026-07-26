@@ -10,7 +10,7 @@ const nextConfig = {
   },
   experimental: {
     serverActions: {
-      allowedOrigins: ["suheapparel.my.id", "localhost:3000"],
+      allowedOrigins: ["suheapparel.fun", "localhost:3000"],
     },
   },
 };

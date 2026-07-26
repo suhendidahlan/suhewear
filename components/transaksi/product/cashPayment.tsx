@@ -13,9 +13,10 @@ import { IoEyeOutline } from "react-icons/io5";
 
 interface Props {
   transaksi: transaksiProduk;
+  myTelp: string;
 }
 
-const CashPaymentButton = ({ transaksi }: Props) => {
+const CashPaymentButton = ({ transaksi, myTelp }: Props) => {
   const [klik, setKlik] = useState(false);
   const [myQris, setMyQris] = useState(false);
   const { debounce } = useDebounce();
@@ -46,7 +47,9 @@ const CashPaymentButton = ({ transaksi }: Props) => {
   const handleClick = async () => {
     const message = `Konfirmasi Transaksi. ID : ${transaksi.id} , Name : ${transaksi.nama} , Products : ${transaksi.title} , Total : ${rupiah.format(transaksi.total)}. ${process.env.SUHE_APPAREL_URL}/${transaksi.id}`;
     window.open(
-      `https://web.whatsapp.com/send/?phone=6285962384140&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`,
+      `https://wa.me/${myTelp}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
     );
   };
   return (
