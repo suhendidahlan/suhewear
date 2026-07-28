@@ -20,9 +20,9 @@ export async function GET(req: NextRequest) {
   const searchParams = req.nextUrl.searchParams;
   const id = searchParams.get("id") || "";
   const trans = await prisma.transaksiProduk.findUnique({
-    where : {id}
-  })
-  const title = truncate(trans?.title || "")
+    where: { id },
+  });
+  const title = truncate(trans?.title || "");
 
   let parameter = {
     transaction_details: {
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
     },
     item_details: [
       {
-        price : trans?.total,
+        price: trans?.total,
         quantity: 1,
         name: title,
         category: "product",

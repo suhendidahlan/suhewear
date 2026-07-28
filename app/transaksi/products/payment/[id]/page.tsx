@@ -1,4 +1,3 @@
-"use client";
 import React, { useEffect, useState } from "react";
 import { auth } from "@/auth";
 import Script from "next/script";
@@ -13,28 +12,14 @@ import { getDataImgProduk } from "@/components/dashboard/product/data";
 import { HiArrowLongRight } from "react-icons/hi2";
 import { imgProduk, transaksiProduk } from "@prisma/client";
 
-const riwayatTrans = ({ params }: { params: { id: string } }) => {
-  const [session, setSession] = useState<any>();
-  const [list, setList] = useState<transaksiProduk>();
+const RiwayatTrans = async ({ params }: { params: { id: string } }) => {
+  const session: any = await auth();
   const user = session?.user;
+  const list = await getDataTransaksiProdukById(params.id);
+  if (!list) return redirect("/");
   const role = user ? user.role : "user";
-  const [images, setImages] = useState<imgProduk[]>([]);
-  const [myTelp, setMyTelp] = useState("");
-  useEffect(() => {
-    const fetching = async (url: string) => {
-      await fetch(url)
-        .then((res) => {
-          return res.json();
-        })
-        .then((data) => {
-          setSession(data.session);
-          setList(data.list);
-          setImages(data.images);
-          setMyTelp(data.myTelp);
-        });
-    };
-    fetching(`/api/transaksi/id?search=${params.id}`);
-  }, []);
+  const images = await getDataImgProduk();
+  const myTelp = process.env.WA_NUMBER;
 
   return (
     <div className="h-full mb-8">
@@ -158,4 +143,4 @@ const riwayatTrans = ({ params }: { params: { id: string } }) => {
   );
 };
 
-export default riwayatTrans;
+export default RiwayatTrans;

@@ -271,10 +271,8 @@ const CheckoutPage = () => {
   const { debounce } = useDebounce();
   const searchCity = () => {
     if (searchId !== "") {
-      const res = city.filter(
-        (data) =>
-          data.title.toLowerCase().includes(search.toLowerCase()) ||
-          data.title.toLowerCase() === search.toLowerCase(),
+      const res = city.filter((data) =>
+        data.title.toLowerCase().includes(search.toLowerCase()),
       );
       setResult(res);
     } else {

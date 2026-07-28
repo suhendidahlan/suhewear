@@ -36,6 +36,8 @@ const RiwayatTrans = () => {
     fetching(`/api/transaksi/nonUser?email=${email}`);
   }, []);
 
+  const [hover, setHover] = useState("");
+
   return (
     <div className="tablet:mx-10 laptop:mx-14 laptop:w-1/2">
       <Navbar data={user} role={role} images={images} />
@@ -119,8 +121,21 @@ const RiwayatTrans = () => {
                   </div>
                 </div>
                 {list.statusBayar === "Menunggu Pembayaran" && (
-                  <div className="my-2">
-                    <MenungguPembayaranProduk data={list} myTelp={myTelp} />
+                  <div className="my-2 text-center">
+                    <Link
+                      href={`/transaksi/products/lanjutkanPembayaran?id=${list.id}`}
+                    >
+                      <button
+                        className={`${hover === list.id ? `opacity-50` : ``} bg-blue-600 px-4 py-2 rounded-md text-white mt-5`}
+                        onClick={() => {
+                          setHover(list.id);
+                        }}
+                      >
+                        {hover === list.id
+                          ? `Processing...`
+                          : `Lanjutkan Pembayaran`}
+                      </button>
+                    </Link>
                   </div>
                 )}
                 {list.statusBayar === "Out of Order" && (

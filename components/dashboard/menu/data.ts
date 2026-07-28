@@ -175,6 +175,14 @@ export const MenuNavbar = [
     activeSegment: "info",
     icon: "custom",
   },
+  {
+    id: 19,
+    idMenu: 4,
+    title: "Ori",
+    href: "/dashboard/ori",
+    activeSegment: "ori",
+    icon: "custom",
+  },
 ];
 
 export const FilterMenu = async (id: number) => {

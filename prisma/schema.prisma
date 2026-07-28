@@ -413,3 +413,14 @@ model listSubClassCus {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model ori {
+  id        String   @id @default(cuid())
+  idOri     String @unique
+  title     String
+  year     String
+  madeIn     String
+  productBy     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -13,7 +13,7 @@ import { IoEyeOutline } from "react-icons/io5";
 
 interface Props {
   transaksi: transaksiProduk;
-  myTelp: string;
+  myTelp: string | undefined;
 }
 
 const CashPaymentButton = ({ transaksi, myTelp }: Props) => {

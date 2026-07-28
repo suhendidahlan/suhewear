@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 
 interface Props {
   data: transaksiProduk;
-  myTelp: string;
+  myTelp: string | undefined;
 }
 
 const MenungguPembayaranProduk = ({ data, myTelp }: Props) => {
