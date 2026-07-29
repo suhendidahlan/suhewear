@@ -9,6 +9,7 @@ export async function GET(req: NextRequest) {
   let jenis;
   let kelas;
   let sub;
+  let terms;
   if (query) {
     const jns = await prisma.jenisCus.findUnique({
       where: { id: query },
@@ -22,6 +23,9 @@ export async function GET(req: NextRequest) {
       where: { idJenisCus: query },
     });
     sub = subClass;
+    terms = await prisma.aboutus.findMany({
+      where: { kategori: "order", title: "customTerm" },
+    });
   }
 
   return NextResponse.json({
@@ -29,5 +33,6 @@ export async function GET(req: NextRequest) {
     jenis,
     kelas,
     sub,
+    terms,
   });
 }

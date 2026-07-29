@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 const CompetitionPage = async () => {
   const listQris: string = "qris";
-  const listBank: string = "qris";
+  const listBank: string = "bank";
   const qris = await getDataPayment(listQris);
   const bank = await getDataPayment(listBank);
 

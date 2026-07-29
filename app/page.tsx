@@ -44,6 +44,18 @@ export default function Home() {
   const [collabs, setCollabs] = useState<collabsProduk[]>([]);
   const [statement, setStatement] = useState<aboutus[]>([]);
   const [myTelp, setMyTelp] = useState("");
+  const [payment, setPayment] = useState<gambar[]>([]);
+  const [qris, setQris] = useState<gambar[]>([]);
+  const [bank, setBank] = useState<gambar[]>([]);
+
+  useEffect(() => {
+    if (payment.length > 0) {
+      const qr = payment.filter((item) => item.title === "qris");
+      setQris(qr);
+      const bk = payment.filter((item) => item.title === "bank");
+      setBank(bk);
+    }
+  }, [payment]);
 
   //whatsapp
 
@@ -85,6 +97,7 @@ export default function Home() {
           setImgProduk(data.imgProduk);
           setStatement(data.homeStatement);
           setMyTelp(data.myTelp);
+          setPayment(data.payment);
         });
     }
     fetching(`/api/home`);
@@ -108,7 +121,7 @@ export default function Home() {
 
   return (
     <div className="">
-      <ScrollToTop />
+      {/* <ScrollToTop /> */}
       <Navbar data={user} role={role} images={imgProduk} />
       <div className="h-20 laptop:h-24"></div>
       <div className="mt-10">
@@ -299,6 +312,7 @@ export default function Home() {
       <div className="">
         <FollowUsHome data={followUs} />
       </div>
+
       <div className="bg-stone-100 p-8 mt-8">
         {statement.map((term) => (
           <div className="" key={term.id}>
@@ -310,6 +324,39 @@ export default function Home() {
             </div>
           </div>
         ))}
+      </div>
+      <div className="m-4">
+        <p className="font-bold italic border-b pb-3">Payment Gateway</p>
+        <div className={qris.length > 0 ? `my-3` : `hidden`}>
+          <p className="text-xs text-slate-500">Digital Payment</p>
+          <div className="grid grid-cols-6 gap-2 my-1">
+            {qris.map((item: gambar) => (
+              <Image
+                src={item.image}
+                alt=""
+                width={50}
+                height={50}
+                className="mx-1 w-[50px]"
+                key={item.id}
+              />
+            ))}
+          </div>
+        </div>
+        <div className={bank.length > 0 ? `my-3` : `hidden`}>
+          <p className="text-xs text-slate-500">M-Banking</p>
+          <div className="grid grid-cols-6 gap-2 my-1">
+            {bank.map((item: gambar) => (
+              <Image
+                src={item.image}
+                alt=""
+                width={50}
+                height={50}
+                className="mx-1 w-[50px]"
+                key={item.id}
+              />
+            ))}
+          </div>
+        </div>
       </div>
       {/* <div className="my-10">
         <SponsorFooterList />

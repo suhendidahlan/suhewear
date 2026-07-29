@@ -63,9 +63,7 @@ export async function GET(req: NextRequest) {
             isActive: false,
           },
         });
-      } catch (error) {
-        return { message: "failed" };
-      }
+      } catch (error) {}
       list = await prisma.transaksiProduk.findUnique({
         where: { id: query },
       });

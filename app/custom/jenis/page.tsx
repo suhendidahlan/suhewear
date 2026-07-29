@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { classCus, jenisCus, subClassCus } from "@prisma/client";
+import { aboutus, classCus, jenisCus, subClassCus } from "@prisma/client";
 import { FiArrowRight, FiX } from "react-icons/fi";
 import { CiFilter } from "react-icons/ci";
 import { TfiArrowLeft, TfiClose } from "react-icons/tfi";
@@ -18,6 +18,7 @@ const ShopPage = () => {
   const [jenis, setJenis] = useState<jenisCus>();
   const [kelas, setKelas] = useState<classCus[]>([]);
   const [sub, setSub] = useState<subClassCus[]>([]);
+  const [terms, setTerms] = useState<aboutus[]>([]);
 
   useEffect(() => {
     const fetching = async (url: string) => {
@@ -30,6 +31,7 @@ const ShopPage = () => {
           setJenis(data.jenis);
           setKelas(data.kelas);
           setSub(data.sub);
+          setTerms(data.terms);
         });
     };
     fetching(`/api/custom/jenis?search=${search}`);
@@ -108,21 +110,18 @@ const ShopPage = () => {
         </div>
       </div>
       <div className="my-4 p-2 bg-stone-100">
-        <div className="m-4 text-center font-bold text-xl border-b border-stone-400 py-2">
-          TERMS & CONDITIONS
-        </div>
-        <div className="text-center my-3">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet nisi
-          nulla voluptatem nesciunt.
-        </div>
-        <div className="text-center my-3">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet nisi
-          nulla voluptatem nesciunt.
-        </div>
-        <div className="text-center my-3">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet nisi
-          nulla voluptatem nesciunt.
-        </div>
+        {terms.map((tm) => (
+          <div className="" key={tm.id}>
+            <div className="m-4 text-center font-bold text-xl border-b border-stone-400 py-2">
+              {tm.subTitle}
+            </div>
+            <div className="text-center my-3">
+              <div className="">
+                <p dangerouslySetInnerHTML={{ __html: tm.isi }}></p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
       <div
         className={`${

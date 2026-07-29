@@ -723,7 +723,7 @@ const Navbar = ({ data, role, images }: Props) => {
 
       <div
         className={`${
-          cartBut ? `opacity-100` : `-translate-y-full opacity-0`
+          cartBut ? `opacity-100` : `translate-x-full opacity-0`
         } w-full bg-stone-500/80 fixed laptop:w-[80%] h-screen z-50 duration-300 delay-300 ease-out`}
       >
         <div className="mt-10 bg-white p-4 rounded-xl min-h-[90%]">

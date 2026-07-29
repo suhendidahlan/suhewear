@@ -72,6 +72,10 @@ export async function GET(req: NextRequest) {
 
   const myTelp = `${process.env.WA_NUMBER}`;
 
+  const payment = await prisma.gambar.findMany({
+    where: { kategori: "payment" },
+  });
+
   return NextResponse.json({
     session,
     poster,
@@ -88,5 +92,6 @@ export async function GET(req: NextRequest) {
     discProducts,
     homeStatement,
     myTelp,
+    payment,
   });
 }
